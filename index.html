@@ -91,7 +91,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <p class="intro">Please review your completed information for accuracy before submitting.</p>
 <div id="review"></div>
 <label class="confirmation"><input type="checkbox" id="confirm" required> I confirm that the information provided is accurate and I am authorized to provide it.</label>
-<div class="note" id="status" role="status">Click Submit Form to securely transmit your completed employer information.</div>
+<div class="note" id="status" role="status">Click Submit Form to transmit your completed employer information.</div>
 <input type="hidden" name="payload" id="payload">
 </section>
 <div class="actions">
@@ -150,6 +150,7 @@ $('noBilling').onchange=()=>{
 const off=$('noBilling').checked;$('billing').hidden=off;$('addBilling').hidden=off;$('billing').querySelectorAll('input').forEach(e=>e.disabled=off);
 };
 addFields($('business'),[
+['Who Is Your Colonial Life Representative?','text',[],true,true],
 ['Business Phone','tel'],
 ['Business Phone Extension','text',[],false],
 ['Company Website','url',[],false,true],
@@ -158,9 +159,9 @@ addFields($('business'),[
 ['Does Your Company Have Employees at Multiple Locations?','select',['Yes','No'],true,true],
 ['Would You Like Billing Set Up Separately by Location?','select',['Yes','No'],true,true]
 ]);
-const employeeCount=$('business').children[3].querySelector('input');employeeCount.min='1';employeeCount.step='1';
-const locations=$('business').children[5].querySelector('select');
-locations.onchange=()=>showField($('business').children[6],locations.value==='Yes');locations.onchange();
+const employeeCount=$('business').children[4].querySelector('input');employeeCount.min='1';employeeCount.step='1';
+const locations=$('business').children[6].querySelector('select');
+locations.onchange=()=>showField($('business').children[7],locations.value==='Yes');locations.onchange();
 const frequencies=['Weekly','Bi-weekly','Semi-monthly','Monthly','Other'];
 const weekdays=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','Varies / Not a fixed day'];
 addFields($('payroll'),[
