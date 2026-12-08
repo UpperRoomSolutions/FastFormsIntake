@@ -2,1049 +2,267 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Employer Account Setup</title>
-
 <style>
-:root {
-    --navy: #183f47;
-    --teal: #00aeb3;
-    --line: #d8e3e8;
-    --muted: #667085;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 28px 14px;
-    background: radial-gradient(circle at top left, #c9f5f5, transparent 34rem),
-                linear-gradient(135deg, #f4fbfc, #fff, #eef5f7);
-    font: 15px system-ui, sans-serif;
-    color: #1f2937;
-}
-
-.shell {
-    max-width: 1000px;
-    margin: auto;
-}
-
-.hero {
-    background: linear-gradient(135deg, #183f47, #0b6f79 62%, #00aeb3);
-    color: white;
-    padding: 30px 30px 43px;
-    border-radius: 28px;
-    box-shadow: 0 18px 45px #183f4722;
-}
-
-.hero h1 {
-    font-size: clamp(28px, 5vw, 44px);
-    margin: 14px 0 8px;
-    letter-spacing: -.04em;
-}
-
-.hero p {
-    color: #e1f5f5;
-    margin: 0;
-}
-
-.card {
-    margin-top: -20px;
-    border: 1px solid var(--line);
-    background: white;
-    border-radius: 28px;
-    box-shadow: 0 18px 45px #183f4722;
-    padding: 24px;
-}
-
-.progress {
-    display: flex;
-    justify-content: space-between;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.track {
-    height: 10px;
-    background: #e7ebf1;
-    border-radius: 20px;
-    margin: 12px 0 24px;
-    overflow: hidden;
-}
-
-#fill {
-    height: 100%;
-    background: linear-gradient(90deg, #087782, var(--teal));
-    transition: width .2s;
-}
-
-.step {
-    display: none;
-}
-
-.step.active {
-    display: block;
-}
-
-h2 {
-    color: var(--navy);
-    margin: 0 0 5px;
-    font-size: 24px;
-}
-
-h3 {
-    color: var(--navy);
-    margin: 0 0 12px;
-}
-
-.intro {
-    color: var(--muted);
-    margin: 0 0 20px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-}
-
-.field {
-    padding: 14px;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background: #fff;
-}
-
-.full {
-    grid-column: 1 / -1;
-}
-
-label {
-    display: block;
-    font-weight: 750;
-    font-size: 13px;
-    margin-bottom: 8px;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 11px 12px;
-    border: 1px solid #cfd7e3;
-    border-radius: 12px;
-    font: inherit;
-    background: white;
-}
-
-input:focus, select:focus, textarea:focus {
-    outline: 3px solid #00aeb326;
-    border-color: var(--teal);
-}
-
-input[type="checkbox"] {
-    width: auto;
-}
-
-textarea {
-    min-height: 85px;
-    resize: vertical;
-}
-
-.block {
-    border: 1px solid var(--line);
-    border-left: 5px solid var(--teal);
-    padding: 16px;
-    border-radius: 18px;
-    margin-bottom: 15px;
-    background: #f9fefe;
-}
-
-.actions {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 24px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-    flex-wrap: wrap;
-}
-
-button {
-    border: 0;
-    border-radius: 999px;
-    padding: 12px 18px;
-    font: inherit;
-    font-weight: 800;
-    cursor: pointer;
-    background: #edf2f5;
-    color: var(--navy);
-}
-
-button.primary {
-    background: var(--navy);
-    color: white;
-}
-
-button.accent {
-    background: var(--teal);
-    color: #05383d;
-}
-
-button:hover {
-    opacity: .85;
-}
-
-button[hidden], [hidden] {
-    display: none !important;
-}
-
-.note {
-    padding: 12px;
-    background: #e8fbfb;
-    border-radius: 12px;
-    color: #07565d;
-    font-size: 13px;
-    margin: 14px 0;
-}
-
-.review {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    background: #f7fbfc;
-    padding: 18px;
-    border-radius: 16px;
-    font: 14px/1.6 system-ui;
-}
-
-.remove {
-    margin-top: 12px;
-    color: #b91c1c;
-}
-
-@media (max-width: 680px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .card {
-        padding: 17px;
-    }
-
-    .hero {
-        padding: 22px 22px 40px;
-    }
-}
-
-@media print {
-    body {
-        background: white;
-        padding: 0;
-    }
-
-    .hero, .progress, .track, .actions, .note, #download {
-        display: none !important;
-    }
-
-    .card {
-        box-shadow: none;
-        border: 0;
-        margin: 0;
-    }
-
-    .step {
-        display: none !important;
-    }
-
-    #reviewStep {
-        display: block !important;
-    }
-}
+:root{--navy:#183f47;--teal:#00aeb3;--line:#d8e3e8;--muted:#667085}
+*{box-sizing:border-box}
+body{margin:0;padding:28px 14px;background:radial-gradient(circle at top left,#c9f5f5,transparent 34rem),linear-gradient(135deg,#f4fbfc,#fff,#eef5f7);font:15px system-ui,sans-serif;color:#1f2937;min-height:100vh}
+.shell{max-width:1000px;margin:auto}
+.hero{background:linear-gradient(135deg,#183f47,#0b6f79 62%,#00aeb3);color:white;padding:30px 30px 43px;border-radius:28px;box-shadow:0 18px 45px #183f4722}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:14px 0 8px;letter-spacing:-.04em}
+.hero p{color:#e1f5f5;margin:0;line-height:1.6}
+.card{margin-top:-20px;border:1px solid var(--line);background:white;border-radius:28px;box-shadow:0 18px 45px #183f4722;padding:24px}
+.progress{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.track{height:10px;background:#e7ebf1;border-radius:20px;margin:12px 0 24px;overflow:hidden}
+#fill{height:100%;background:linear-gradient(90deg,#087782,var(--teal));transition:width .2s}
+.step{display:none}.step.active{display:block}
+h2{color:var(--navy);margin:0 0 5px;font-size:24px}
+h3{color:var(--navy);margin:0 0 12px}
+.intro{color:var(--muted);margin:0 0 20px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{padding:14px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.field:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px #00aeb312}
+.full{grid-column:1/-1}
+label{display:block;font-weight:750;font-size:13px;margin-bottom:8px}
+.required{color:#b91c1c}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfd7e3;border-radius:12px;font:inherit;background:white}
+input:focus,select:focus,textarea:focus{outline:3px solid #00aeb326;border-color:var(--teal)}
+input[type=checkbox]{width:auto;accent-color:var(--navy)}
+textarea{min-height:85px;resize:vertical}
+.block{border:1px solid var(--line);border-left:5px solid var(--teal);padding:16px;border-radius:18px;margin-bottom:15px;background:#f9fefe}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+button{border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;background:#edf2f5;color:var(--navy)}
+button.primary{background:var(--navy);color:white}
+button.accent{background:var(--teal);color:#05383d}
+button:hover{opacity:.85}
+button:disabled{opacity:.5;cursor:not-allowed}
+[hidden]{display:none!important}
+.note{padding:12px;background:#e8fbfb;border-radius:12px;color:#07565d;font-size:13px;margin:14px 0;line-height:1.5}
+.review-section{margin-bottom:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.review-title{background:var(--navy);color:white;font-weight:800;padding:12px 16px;font-size:14px}
+.review-row{display:grid;grid-template-columns:40% 60%;border-bottom:1px solid var(--line)}
+.review-row:last-child{border-bottom:0}
+.review-key{padding:10px 12px;background:#f0f8f8;font-weight:700;font-size:13px;overflow-wrap:anywhere}
+.review-value{padding:10px 12px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.confirmation{padding:15px;border:1px solid var(--line);border-radius:14px;background:#f7fbfc;line-height:1.5}
+.remove{margin-top:12px;color:#b91c1c}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.card{padding:17px}.hero{padding:22px 22px 40px}.actions button{flex:1}.review-row{grid-template-columns:1fr}.review-key{padding-bottom:7px}.review-value{padding-top:7px}}
 </style>
 </head>
-
 <body>
-
 <main class="shell">
-
-<header class="hero">
-    <h1>Employer Account Setup</h1>
-    <p>
-        Complete your company information, payroll,
-        eligibility and authorized contacts.
-    </p>
-</header>
-
+<header class="hero"><h1>Employer Account Setup</h1><p>Please complete your company information, payroll schedule, eligibility requirements and authorized contacts.</p></header>
 <div class="card">
-
-    <div class="progress">
-        <span id="stepLabel"></span>
-        <span id="percent"></span>
-    </div>
-
-    <div class="track">
-        <div id="fill"></div>
-    </div>
-
-    <form id="form" autocomplete="off" method="post">
-
-        <!-- STEP 1: COMPANY INFORMATION -->
-
-        <section class="step active">
-
-            <h2>Company Information</h2>
-
-            <p class="intro">
-                Add each legal entity separately, including
-                its EIN and addresses.
-            </p>
-
-            <div id="entities"></div>
-
-            <button type="button" id="addEntity">
-                + Add Another Legal Entity
-            </button>
-
-            <div class="grid" style="margin-top:16px" id="business"></div>
-
-        </section>
-
-        <!-- STEP 2: PAYROLL -->
-
-        <section class="step">
-
-            <h2>Payroll Information</h2>
-
-            <p class="intro">
-                Provide your recurring payroll schedule and deductions.
-            </p>
-
-            <div id="payroll" class="grid"></div>
-
-            <div class="note">
-                If payroll differs by legal entity,
-                describe the differences in the payroll notes.
-            </div>
-
-        </section>
-
-        <!-- STEP 3: ELIGIBILITY -->
-
-        <section class="step">
-
-            <h2>Eligibility & Coverage</h2>
-
-            <p class="intro">
-                Confirm company rules for new hires and dependents.
-            </p>
-
-            <div id="eligibility" class="grid"></div>
-
-        </section>
-
-        <!-- STEP 4: AUTHORIZED CONTACTS -->
-
-        <section class="step">
-
-            <h2>Authorized Contacts</h2>
-
-            <p class="intro">
-                Identify the individuals authorized to sign documents
-                and access the bill pay portal.
-            </p>
-
-            <h3>Authorized Document Signer(s)</h3>
-
-            <div id="signers"></div>
-
-            <button type="button" id="addSigner">
-                + Add Another Authorized Signer
-            </button>
-
-            <h3 style="margin-top:24px">
-                Bill Pay Portal Access
-            </h3>
-
-            <div id="billing"></div>
-
-            <button type="button" id="addBilling">
-                + Add Another Billing Contact
-            </button>
-
-            <label style="margin-top:15px">
-                <input type="checkbox" id="noBilling">
-                No additional bill pay portal access needed
-            </label>
-
-        </section>
-
-        <!-- STEP 5: REVIEW -->
-
-        <section class="step" id="reviewStep">
-
-            <h2>Review & Submit</h2>
-
-            <p class="intro">
-                Please review your responses before submitting.
-            </p>
-
-            <pre class="review" id="review"></pre>
-
-            <label>
-                <input type="checkbox" id="confirm" required>
-                I confirm that the information provided is accurate
-                and I am authorized to provide it.
-            </label>
-
-            <div class="note" id="status">
-                You may print or save a PDF copy of your responses.
-            </div>
-
-            <button type="button" id="download">
-                Print / Save PDF Copy
-            </button>
-
-            <input type="hidden" name="payload" id="payload">
-
-        </section>
-
-        <!-- NAVIGATION -->
-
-        <div class="actions">
-
-            <button type="button" id="back">
-                Back
-            </button>
-
-            <button type="button" class="primary" id="next">
-                Continue
-            </button>
-
-            <button type="submit" class="accent" id="submit" hidden>
-                Submit Form
-            </button>
-
-        </div>
-
-    </form>
-
+<div class="progress"><span id="stepLabel"></span><span id="percent"></span></div>
+<div class="track"><div id="fill"></div></div>
+<form id="form" autocomplete="off" method="post">
+<section class="step active">
+<h2>Company Information</h2>
+<p class="intro">Add each legal entity separately, including its EIN and addresses.</p>
+<div id="entities"></div>
+<button type="button" id="addEntity">+ Add Another Legal Entity</button>
+<div class="grid" style="margin-top:16px" id="business"></div>
+</section>
+<section class="step">
+<h2>Payroll Information</h2>
+<p class="intro">Provide your recurring paycheck and benefit deduction schedule.</p>
+<div id="payroll" class="grid"></div>
+<div class="note">If payroll differs by legal entity or location, please describe the differences in the payroll notes.</div>
+</section>
+<section class="step">
+<h2>Eligibility Requirements</h2>
+<p class="intro">Provide the waiting period and coverage effective date rule for newly hired employees.</p>
+<div id="eligibility" class="grid"></div>
+</section>
+<section class="step">
+<h2>Authorized Contacts</h2>
+<p class="intro">Identify the individuals authorized to sign documents and access the bill pay portal.</p>
+<h3>Authorized Document Signer(s)</h3>
+<div id="signers"></div>
+<button type="button" id="addSigner">+ Add Another Authorized Signer</button>
+<h3 style="margin-top:24px">Bill Pay Portal Access</h3>
+<div id="billing"></div>
+<button type="button" id="addBilling">+ Add Another Billing Contact</button>
+<label style="margin-top:15px"><input type="checkbox" id="noBilling"> No additional bill pay portal access needed</label>
+</section>
+<section class="step" id="reviewStep">
+<h2>Review & Submit</h2>
+<p class="intro">Please review your completed information for accuracy before submitting.</p>
+<div id="review"></div>
+<label class="confirmation"><input type="checkbox" id="confirm" required> I confirm that the information provided is accurate and I am authorized to provide it.</label>
+<div class="note" id="status" role="status">Click Submit Form to securely transmit your completed employer information.</div>
+<input type="hidden" name="payload" id="payload">
+</section>
+<div class="actions">
+<button type="button" id="back">Back</button>
+<button type="button" class="primary" id="next">Continue</button>
+<button type="submit" class="accent" id="submitBtn" hidden>Submit Form</button>
 </div>
-
+</form>
+</div>
 </main>
-
 <script>
-
-const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwvkeeL61VKLgbIDdxFPAwUCG6xKc-uKGVbpqU1cwJ8ND0x-2cvQmhVpv295J6599VVOQ/exec';
-
-const $ = id => document.getElementById(id);
-
-const form = $('form');
-
-let serial = 0;
-let current = 0;
-
-const steps = [...document.querySelectorAll('.step')];
-
-function field(
-    label,
-    type = 'text',
-    opts = [],
-    required = true,
-    full = false
-) {
-
-    const id = 'f' + (++serial);
-
-    const d = document.createElement('div');
-
-    d.className = 'field' + (full ? ' full' : '');
-
-    const l = document.createElement('label');
-
-    l.htmlFor = id;
-    l.textContent = label + (required ? ' *' : '');
-
-    let el = document.createElement(
-        type === 'select' ? 'select' :
-        type === 'textarea' ? 'textarea' : 'input'
-    );
-
-    if (type !== 'select' && type !== 'textarea') {
-        el.type = type;
-    }
-
-    el.id = id;
-    el.dataset.label = label;
-    el.required = required;
-
-    if (type === 'select') {
-
-        el.add(new Option('Please Select', ''));
-
-        opts.forEach(v => {
-            el.add(new Option(v, v));
-        });
-
-    }
-
-    d.append(l, el);
-
-    return d;
-
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwvkeeL61VKLgbIDdxFPAwUCG6xKc-uKGVbpqU1cwJ8ND0x-2cvQmhVpv295J6599VVOQ/exec';
+const $=id=>document.getElementById(id),form=$('form'),steps=[...document.querySelectorAll('.step')];
+let serial=0,current=0,submitting=false;
+function field(label,type='text',opts=[],required=true,full=false){
+const id='f'+(++serial),d=document.createElement('div'),l=document.createElement('label'),el=document.createElement(type==='select'?'select':type==='textarea'?'textarea':'input');
+d.className='field'+(full?' full':'');l.htmlFor=id;l.textContent=label;el.id=id;el.dataset.label=label;el.required=required;
+if(required){const star=document.createElement('span');star.className='required';star.textContent=' *';l.append(star);}
+if(type!=='select'&&type!=='textarea')el.type=type;
+if(type==='select'){el.add(new Option('Please Select',''));opts.forEach(v=>el.add(new Option(v,v)));}
+d.append(l,el);return d;
 }
-
-function addFields(parent, defs) {
-
-    defs.forEach(a => {
-        parent.append(field(...a));
-    });
-
+function addFields(parent,defs){defs.forEach(a=>parent.append(field(...a)));}
+function showField(d,on){d.hidden=!on;d.querySelectorAll('input,select,textarea').forEach(e=>e.disabled=!on);}
+function block(parent,title,defs,removable=true){
+const b=document.createElement('div'),h=document.createElement('h3'),g=document.createElement('div');
+b.className='block';h.textContent=title;g.className='grid';addFields(g,defs);b.append(h,g);
+if(removable){const x=document.createElement('button');x.type='button';x.textContent='Remove';x.className='remove';x.onclick=()=>b.remove();b.append(x);}
+parent.append(b);return g;
 }
-
-function showField(d, on) {
-
-    d.hidden = !on;
-
-    d.querySelectorAll('input,select,textarea').forEach(e => {
-        e.disabled = !on;
-    });
-
+function entity(){
+const g=block($('entities'),'Legal Entity',[
+['Formal Company Name'],
+['DBA (if applicable)','text',[],false],
+['EIN'],
+['Physical Address','textarea',[],true,true],
+['Mailing Address Same as Physical?','select',['Yes','No']],
+['Mailing Address','textarea',[],true,true]
+],$('entities').children.length>0);
+const ein=g.children[2].querySelector('input');ein.pattern='[0-9]{2}-?[0-9]{7}';ein.placeholder='XX-XXXXXXX';ein.inputMode='numeric';
+const s=g.children[4].querySelector('select');s.onchange=()=>showField(g.children[5],s.value==='No');s.onchange();
 }
-
-function block(parent, title, defs, removable = true) {
-
-    let b = document.createElement('div');
-
-    b.className = 'block';
-
-    let h = document.createElement('h3');
-
-    h.textContent = title;
-
-    b.append(h);
-
-    let g = document.createElement('div');
-
-    g.className = 'grid';
-
-    addFields(g, defs);
-
-    b.append(g);
-
-    if (removable) {
-
-        let x = document.createElement('button');
-
-        x.type = 'button';
-        x.textContent = 'Remove';
-        x.className = 'remove';
-
-        x.onclick = () => b.remove();
-
-        b.append(x);
-
-    }
-
-    parent.append(b);
-
-    return g;
-
+function contact(parent,title){
+block(parent,title,[
+['Full Name'],
+['Email','email'],
+['Phone','tel'],
+['Extension','text',[],false]
+],parent.id==='billing'||parent.children.length>0);
 }
-
-/* LEGAL ENTITIES */
-
-function entity() {
-
-    const g = block(
-        $('entities'),
-        'Legal Entity',
-        [
-            ['Formal Company Name'],
-            ['DBA (if applicable)', 'text', [], false],
-            ['EIN'],
-            ['Physical Address', 'textarea', [], true, true],
-            ['Mailing Address Same as Physical?', 'select', ['Yes', 'No']],
-            ['Mailing Address', 'textarea', [], true, true]
-        ],
-        $('entities').children.length > 0
-    );
-
-    let ein = g.children[2].querySelector('input');
-
-    ein.pattern = '[0-9]{2}-?[0-9]{7}';
-    ein.placeholder = 'XX-XXXXXXX';
-
-    let s = g.children[4].querySelector('select');
-
-    s.onchange = () => {
-        showField(g.children[5], s.value === 'No');
-    };
-
-    s.onchange();
-
-}
-
-/* AUTHORIZED CONTACTS */
-
-function contact(parent, title) {
-
-    block(
-        parent,
-        title,
-        [
-            ['Full Name'],
-            ['Email', 'email'],
-            ['Phone', 'tel'],
-            ['Extension', 'text', [], false],
-            ['Legal Entity / Entities Authorized For', 'text', [], true, true]
-        ],
-        parent.id === 'billing' || parent.children.length > 0
-    );
-
-}
-
-entity();
-
-contact($('signers'), 'Authorized Signer');
-
-contact($('billing'), 'Billing Portal User');
-
-$('addEntity').onclick = entity;
-
-$('addSigner').onclick = () => {
-    contact($('signers'), 'Authorized Signer');
+entity();contact($('signers'),'Authorized Signer');contact($('billing'),'Billing Portal User');
+$('addEntity').onclick=entity;
+$('addSigner').onclick=()=>contact($('signers'),'Authorized Signer');
+$('addBilling').onclick=()=>contact($('billing'),'Billing Portal User');
+$('noBilling').onchange=()=>{
+const off=$('noBilling').checked;$('billing').hidden=off;$('addBilling').hidden=off;$('billing').querySelectorAll('input').forEach(e=>e.disabled=off);
 };
-
-$('addBilling').onclick = () => {
-    contact($('billing'), 'Billing Portal User');
-};
-
-$('noBilling').onchange = () => {
-
-    $('billing').hidden = $('noBilling').checked;
-
-    $('addBilling').hidden = $('noBilling').checked;
-
-    $('billing').querySelectorAll('input').forEach(e => {
-        e.disabled = $('noBilling').checked;
-    });
-
-};
-
-/* BUSINESS INFORMATION */
-
-addFields(
-    $('business'),
-    [
-        [
-            'Public Sector Account?',
-            'select',
-            ['Yes', 'No']
-        ],
-        [
-            'Exact Nature of Business'
-        ],
-        [
-            'Business Phone',
-            'tel'
-        ],
-        [
-            'Business Phone Extension',
-            'text',
-            [],
-            false
-        ],
-        [
-            'Company Website',
-            'url',
-            [],
-            false
-        ]
-    ]
-);
-
-$('business').children[1].querySelector('input').minLength = 3;
-
-/* PAYROLL INFORMATION */
-
-addFields(
-    $('payroll'),
-    [
-        [
-            'Payroll Frequency',
-            'select',
-            [
-                'Weekly',
-                'Bi-weekly',
-                'Semi-monthly',
-                'Monthly',
-                'Other'
-            ]
-        ],
-        [
-            'Payday / Recurring Pay Dates'
-        ],
-        [
-            'Bi-weekly Deductions',
-            'select',
-            [
-                'True 26 Deductions',
-                '24 Deductions - Payroll Holiday',
-                'Other'
-            ]
-        ],
-        [
-            'Other Deduction Schedule / Number of Deductions'
-        ],
-        [
-            'First Payroll Date in January 2027',
-            'date'
-        ],
-        [
-            'Payroll Notes / Differences by Entity',
-            'textarea',
-            [],
-            false,
-            true
-        ]
-    ]
-);
-
-const pf = $('payroll').children[0].querySelector('select');
-
-const pd = $('payroll').children[2].querySelector('select');
-
-function payroll() {
-
-    showField(
-        $('payroll').children[2],
-        pf.value === 'Bi-weekly'
-    );
-
-    showField(
-        $('payroll').children[3],
-        pf.value === 'Other' ||
-        (
-            pf.value === 'Bi-weekly' &&
-            pd.value === 'Other'
-        )
-    );
-
+addFields($('business'),[
+['Business Phone','tel'],
+['Business Phone Extension','text',[],false],
+['Company Website','url',[],false,true],
+['Number of Benefit-Eligible Employees','number'],
+['Does Your Company Have Benefit-Eligible Employees in NY or CA?','select',['Neither','New York (NY)','California (CA)','Both NY and CA'],true,true],
+['Does Your Company Have Employees at Multiple Locations?','select',['Yes','No'],true,true],
+['Would You Like Billing Set Up Separately by Location?','select',['Yes','No'],true,true]
+]);
+const employeeCount=$('business').children[3].querySelector('input');employeeCount.min='1';employeeCount.step='1';
+const locations=$('business').children[5].querySelector('select');
+locations.onchange=()=>showField($('business').children[6],locations.value==='Yes');locations.onchange();
+const frequencies=['Weekly','Bi-weekly','Semi-monthly','Monthly','Other'];
+const weekdays=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','Varies / Not a fixed day'];
+addFields($('payroll'),[
+['Paycheck Frequency','select',frequencies],
+['Payroll / Benefit Deduction Frequency','select',frequencies],
+['Paycheck Day of the Week','select',weekdays],
+['Day of the Week Payroll Deductions Are Taken','select',weekdays],
+['Recurring Paycheck / Deduction Dates or Schedule','text',[],true,true],
+['Bi-weekly Benefit Deductions','select',['True 26 Deductions','24 Deductions - Payroll Holidays','Other']],
+['Other Frequency / Deduction Schedule','text',[],true,true],
+['Payroll Notes / Differences by Entity or Location','textarea',[],false,true]
+]);
+const p=$('payroll').children,paycheckFrequency=p[0].querySelector('select'),deductionFrequency=p[1].querySelector('select'),paycheckDay=p[2].querySelector('select'),deductionDay=p[3].querySelector('select'),biweekly=p[5].querySelector('select');
+function payroll(){
+showField(p[4],['Semi-monthly','Monthly','Other'].includes(paycheckFrequency.value)||['Semi-monthly','Monthly','Other'].includes(deductionFrequency.value)||paycheckDay.value==='Varies / Not a fixed day'||deductionDay.value==='Varies / Not a fixed day');
+showField(p[5],deductionFrequency.value==='Bi-weekly');
+showField(p[6],paycheckFrequency.value==='Other'||deductionFrequency.value==='Other'||(!p[5].hidden&&biweekly.value==='Other'));
 }
-
-pf.onchange = payroll;
-
-pd.onchange = payroll;
-
-payroll();
-
-const dt = $('payroll').children[4].querySelector('input');
-
-dt.min = '2027-01-01';
-dt.max = '2027-01-31';
-
-/* ELIGIBILITY INFORMATION */
-
-addFields(
-    $('eligibility'),
-    [
-        [
-            'Are Domestic Partners or Civil Union Relationships Recognized?',
-            'select',
-            ['Yes', 'No']
-        ],
-        [
-            'Is There a New Hire Waiting Period?',
-            'select',
-            ['Yes', 'No']
-        ],
-        [
-            'Waiting Period / Effective Date Rule'
-        ],
-        [
-            'Were Unum Products Sold as Part of This Account?',
-            'select',
-            ['Yes', 'No']
-        ],
-        [
-            'Additional Eligibility Notes',
-            'textarea',
-            [],
-            false,
-            true
-        ]
-    ]
-);
-
-let w = $('eligibility').children[1].querySelector('select');
-
-w.onchange = () => {
-
-    showField(
-        $('eligibility').children[2],
-        w.value === 'Yes'
-    );
-
-};
-
-w.onchange();
-
-/* COLLECT FORM DATA */
-
-function collect() {
-
-    const vals = p =>
-        [...p.querySelectorAll('[data-label]')]
-        .filter(e => !e.disabled)
-        .map(e => [
-            e.dataset.label,
-            e.value.trim()
-        ]);
-
-    const rows = p =>
-        [...p.children].map(b =>
-            Object.fromEntries(vals(b))
-        );
-
-    return {
-
-        entities: rows($('entities')),
-
-        business: Object.fromEntries(
-            vals($('business'))
-        ),
-
-        payroll: Object.fromEntries(
-            vals($('payroll'))
-        ),
-
-        eligibility: Object.fromEntries(
-            vals($('eligibility'))
-        ),
-
-        signers: rows($('signers')),
-
-        billing: $('noBilling').checked
-            ? []
-            : rows($('billing')),
-
-        noAdditionalBilling: $('noBilling').checked
-
-    };
-
+[paycheckFrequency,deductionFrequency,paycheckDay,deductionDay,biweekly].forEach(e=>e.addEventListener('change',payroll));payroll();
+addFields($('eligibility'),[
+['New Hire Waiting Period / Coverage Effective Date','select',[
+'Date of Hire - Immediate Eligibility',
+'First of the Month Following Date of Hire',
+'30 Days Following Date of Hire',
+'First of the Month Following 30 Days',
+'60 Days Following Date of Hire',
+'First of the Month Following 60 Days',
+'90 Days Following Date of Hire',
+'First of the Month Following 90 Days',
+'Other / Custom Eligibility Rule'
+],true,true],
+['Custom New Hire Waiting Period / Eligibility Rule','textarea',[],true,true],
+['Additional Eligibility Notes / Differences by Employee Class','textarea',[],false,true]
+]);
+const q=$('eligibility').children,waiting=q[0].querySelector('select');
+waiting.onchange=()=>showField(q[1],waiting.value==='Other / Custom Eligibility Rule');waiting.onchange();
+function collect(){
+const vals=p=>[...p.querySelectorAll('[data-label]')].filter(e=>!e.disabled).map(e=>[e.dataset.label,e.value.trim()]);
+const rows=p=>[...p.children].map(b=>Object.fromEntries(vals(b)));
+return{entities:rows($('entities')),business:Object.fromEntries(vals($('business'))),payroll:Object.fromEntries(vals($('payroll'))),eligibility:Object.fromEntries(vals($('eligibility'))),signers:rows($('signers')),billing:$('noBilling').checked?[]:rows($('billing')),noAdditionalBilling:$('noBilling').checked};
 }
-
-/* REVIEW PAGE */
-
-function review() {
-
-    const d = collect();
-
-    const lines = [];
-
-    function out(title, o) {
-
-        lines.push(title);
-
-        Object.entries(o).forEach(([k, v]) => {
-
-            lines.push(
-                k + ': ' + (v || 'Not Provided')
-            );
-
-        });
-
-        lines.push('');
-
-    }
-
-    d.entities.forEach((o, i) => {
-        out('LEGAL ENTITY ' + (i + 1), o);
-    });
-
-    out('BUSINESS INFORMATION', d.business);
-
-    out('PAYROLL INFORMATION', d.payroll);
-
-    out('ELIGIBILITY INFORMATION', d.eligibility);
-
-    d.signers.forEach((o, i) => {
-        out('AUTHORIZED SIGNER ' + (i + 1), o);
-    });
-
-    d.billing.forEach((o, i) => {
-        out('BILLING CONTACT ' + (i + 1), o);
-    });
-
-    if (d.noAdditionalBilling) {
-
-        lines.push(
-            'No additional billing access needed.'
-        );
-
-    }
-
-    $('review').textContent = lines.join('\n');
-
-    return d;
-
+function review(){
+const d=collect(),target=$('review');target.replaceChildren();
+function out(title,o){
+const panel=document.createElement('div'),heading=document.createElement('div');
+panel.className='review-section';heading.className='review-title';heading.textContent=title;panel.append(heading);
+Object.entries(o).forEach(([k,v])=>{
+const row=document.createElement('div'),key=document.createElement('div'),value=document.createElement('div');
+row.className='review-row';key.className='review-key';value.className='review-value';
+key.textContent=k;value.textContent=v||'Not Provided';row.append(key,value);panel.append(row);
+});
+target.append(panel);
 }
-
-/* STEP NAVIGATION */
-
-function display() {
-
-    steps.forEach((s, i) => {
-        s.classList.toggle('active', i === current);
-    });
-
-    $('stepLabel').textContent =
-        'Step ' + (current + 1) + ' of ' + steps.length;
-
-    $('percent').textContent =
-        Math.round(
-            (current + 1) / steps.length * 100
-        ) + '%';
-
-    $('fill').style.width =
-        $('percent').textContent;
-
-    $('back').hidden = current === 0;
-
-    $('next').hidden =
-        current === steps.length - 1;
-
-    $('submit').hidden =
-        current !== steps.length - 1 || !ENDPOINT;
-
-    if (current === steps.length - 1) {
-
-        review();
-
-        if (!ENDPOINT) {
-
-            $('status').textContent =
-                'Online submission is not currently configured.';
-
-        }
-
-    }
-
-    window.scrollTo(0, 0);
-
+d.entities.forEach((o,i)=>out('LEGAL ENTITY '+(i+1),o));
+out('BUSINESS INFORMATION',d.business);
+out('PAYROLL INFORMATION',d.payroll);
+out('ELIGIBILITY REQUIREMENTS',d.eligibility);
+d.signers.forEach((o,i)=>out('AUTHORIZED SIGNER '+(i+1),o));
+d.billing.forEach((o,i)=>out('BILL PAY PORTAL CONTACT '+(i+1),o));
+if(d.noAdditionalBilling)out('BILL PAY PORTAL ACCESS',{'Additional Access Needed':'No'});
+return d;
 }
-
-/* VALIDATION */
-
-function valid(i) {
-
-    for (const e of steps[i].querySelectorAll(
-        'input,select,textarea'
-    )) {
-
-        if (!e.disabled && !e.checkValidity()) {
-
-            e.reportValidity();
-
-            return false;
-
-        }
-
-    }
-
-    if (
-        i === 3 &&
-        !$('noBilling').checked &&
-        !$('billing').children.length
-    ) {
-
-        alert(
-            'Add a billing contact or select no additional access.'
-        );
-
-        return false;
-
-    }
-
-    return true;
-
+function display(){
+steps.forEach((s,i)=>s.classList.toggle('active',i===current));
+$('stepLabel').textContent='Step '+(current+1)+' of '+steps.length;
+$('percent').textContent=Math.round((current+1)/steps.length*100)+'%';
+$('fill').style.width=$('percent').textContent;
+$('back').hidden=current===0;
+$('next').hidden=current===steps.length-1;
+$('submitBtn').hidden=current!==steps.length-1;
+if(current===steps.length-1)review();
+window.scrollTo(0,0);
 }
-
-$('next').onclick = () => {
-
-    if (valid(current)) {
-
-        current++;
-
-        display();
-
-    }
-
+function valid(i){
+for(const e of steps[i].querySelectorAll('input,select,textarea')){
+if(e.disabled)continue;
+if(e.required&&e.type!=='checkbox'&&!e.value.trim()){e.focus();e.reportValidity();if(e.checkValidity())alert('Please complete the required field.');return false;}
+if(!e.checkValidity()){e.reportValidity();return false;}
+}
+if(i===3&&!$('noBilling').checked&&!$('billing').children.length){alert('Add a billing contact or select no additional access.');return false;}
+return true;
+}
+$('next').onclick=()=>{if(valid(current)){current++;display();}};
+$('back').onclick=()=>{if(current>0){current--;display();}};
+form.noValidate=true;
+form.onsubmit=e=>{
+e.preventDefault();
+if(submitting)return;
+if(current!==steps.length-1){if(valid(current)){current++;display();}return;}
+if(!ENDPOINT){alert('Submission endpoint is not configured.');return;}
+for(let i=0;i<steps.length;i++){current=i;display();if(!valid(i))return;}
+const d=review();d.confirmed=$('confirm').checked;
+$('payload').value=JSON.stringify(d);
+form.action=ENDPOINT;submitting=true;
+$('submitBtn').disabled=true;$('submitBtn').textContent='Submitting...';
+$('back').disabled=true;
+$('status').textContent='Your information is being submitted. Please do not close this page.';
+try{HTMLFormElement.prototype.submit.call(form);}
+catch(err){submitting=false;$('submitBtn').disabled=false;$('back').disabled=false;$('submitBtn').textContent='Submit Form';$('status').textContent='Submission failed. Please try again.';}
 };
-
-$('back').onclick = () => {
-
-    current--;
-
-    display();
-
-};
-
-$('download').onclick = () => {
-
-    window.print();
-
-};
-
-/* SUBMISSION */
-
-form.noValidate = true;
-
-form.onsubmit = e => {
-
-    e.preventDefault();
-
-    if (!ENDPOINT) {
-
-        alert('Submission endpoint is not configured.');
-
-        return;
-
-    }
-
-    for (let i = 0; i < steps.length; i++) {
-
-        current = i;
-
-        display();
-
-        if (!valid(i)) {
-
-            return;
-
-        }
-
-    }
-
-    const d = review();
-
-    d.confirmed = true;
-
-    $('payload').value = JSON.stringify(d);
-
-    form.action = ENDPOINT;
-
-    $('submit').disabled = true;
-
-    $('submit').textContent = 'Submitting...';
-
-    form.submit();
-
-};
-
+window.addEventListener('pageshow',()=>{submitting=false;$('submitBtn').disabled=false;$('back').disabled=false;$('submitBtn').textContent='Submit Form';$('status').textContent='Click Submit Form to transmit your completed employer information.';});
 display();
-
 </script>
-
 </body>
 </html>
