@@ -1,0 +1,4 @@
+EMPLOYER ACCOUNT SETUP — GitHub Pages
+Upload index.html to a new folder or repository. Do not replace the existing group intake index.html.
+The preview is blank by design: do not put real EINs or contact details into public HTML, URLs, or GitHub commits.
+For online submission: create a private Google Sheet, open Extensions > Apps Script, paste Code.gs, run setup, and deploy as a web app executing as yourself with the appropriate external access setting. Paste its /exec URL into ENDPOINT in index.html. Restrict sheet access to authorized staff. An anonymous web app is public and may receive spam; review your organization's security requirements before using it for real EINs. Test with dummy data first. This separate backend does not modify your current intake workflow. Without an endpoint, the form supports review and browser Print / Save PDF only.
